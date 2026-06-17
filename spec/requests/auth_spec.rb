@@ -35,7 +35,7 @@ RSpec.describe "Authentication API", type: :request do
     context "with invalid parameters" do
       it "returns validation errors" do
         post "/auth/signup", params: signup_params.merge(email: "invalid-email")
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         json = JSON.parse(response.body)
         expect(json["error"]).to include("Email is invalid")
       end
@@ -187,7 +187,7 @@ RSpec.describe "Authentication API", type: :request do
           password_confirmation: "newsecurepassword123"
         }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(JSON.parse(response.body)["error"]).to include("expired")
       end
     end
