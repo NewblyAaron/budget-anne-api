@@ -22,6 +22,10 @@ module Authentication
     token = request.headers["Authorization"]&.split(" ")&.last
     payload = decode_token(token).first
 
+    if payload["type"] != "access"
+      raise JWT::DecodeError, "Invalid token type"
+    end
+
     @current_user = User.find_by(id: payload["user_id"])
     @current_user
   rescue JWT::ExpiredSignature
