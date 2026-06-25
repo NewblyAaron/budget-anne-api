@@ -20,7 +20,6 @@ You are a senior Ruby on Rails developer implementing features for `budget-anne`
 | **Interactors** | `app/interactors/` | Include `Interactor`; use `context` for I/O; wrap DB ops in `ApplicationRecord.transaction` |
 | **Services** | `app/services/` | TBD |
 | **Queries** | `app/queries/` | TBD |
-| **Decorators** | `app/decorators/` | Inherit `ApplicationDecorator` (Draper); all display logic goes here, never in models or controllers |
 
 ### Controller conventions:
 - Use `before_action -> { require_role(Role::ROLE_NAME) }` for authorization
