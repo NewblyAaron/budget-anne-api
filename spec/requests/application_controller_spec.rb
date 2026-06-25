@@ -8,7 +8,7 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
       get "test_missing" => "test#missing"
       get "test_auth" => "test#auth"
     end
-    
+
     class TestController < ApplicationController
       def not_found
         raise ActiveRecord::RecordNotFound, 'Test error'

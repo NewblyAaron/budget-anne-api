@@ -48,7 +48,7 @@ RSpec.describe Auth::LoginUser, type: :interactor do
         expect(context.error).to eq('Invalid email or password.')
       end
     end
-    
+
     context 'with blank or nil email or password' do
       it 'fails with nil email' do
         result = Auth::LoginUser.call(email: nil, password: password)

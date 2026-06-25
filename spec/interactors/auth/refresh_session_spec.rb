@@ -68,12 +68,12 @@ RSpec.describe Auth::RefreshSession, type: :interactor do
         expect(context.error).to eq("Refresh token is invalid or expired.")
       end
     end
-    
+
     context 'when token exists but is expired in database' do
       it 'fails and destroys the expired token' do
         db_token = RefreshToken.find_by(jti: payload["jti"])
         db_token.update!(expires_at: 1.minute.ago)
-        
+
         expect {
           context = Auth::RefreshSession.call(refresh_token: refresh_token)
           expect(context).to be_a_failure

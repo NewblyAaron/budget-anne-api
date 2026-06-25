@@ -8,7 +8,7 @@ RSpec.describe Auth::ResetPassword, type: :interactor do
     context 'when valid token and passwords provided' do
       it 'succeeds, updates password, clears token and revokes sessions' do
         user.refresh_tokens.create!(jti: "test", expires_at: 1.day.from_now)
-        
+
         context = Auth::ResetPassword.call(
           token: token,
           password: 'newpassword123',
