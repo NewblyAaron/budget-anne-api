@@ -20,6 +20,8 @@ module Authentication
 
   def authenticate_user!
     token = request.headers["Authorization"]&.split(" ")&.last
+    return nil if token.blank?
+
     payload = decode_token(token).first
 
     if payload["type"] != "access"

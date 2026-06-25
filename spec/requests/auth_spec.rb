@@ -32,6 +32,15 @@ RSpec.describe "Authentication API", type: :request do
       end
     end
 
+    context "with wrapped registration parameters" do
+      it "creates a new user and returns tokens" do
+        expect {
+          post "/auth/signup", params: { registration: signup_params }
+        }.to change(User, :count).by(1)
+        expect(response).to have_http_status(:created)
+      end
+    end
+
     context "with invalid parameters" do
       it "returns validation errors" do
         post "/auth/signup", params: signup_params.merge(email: "invalid-email")
@@ -54,6 +63,14 @@ RSpec.describe "Authentication API", type: :request do
         expect(json["refresh_token"]).to be_present
 
         expect(user.refresh_tokens.count).to eq(1)
+      end
+    end
+
+    context "with wrapped session credentials" do
+      it "logs in the user and returns tokens" do
+        post "/auth/login", params: { session: { email: "test@example.com", password: password } }
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)["access_token"]).to be_present
       end
     end
 
