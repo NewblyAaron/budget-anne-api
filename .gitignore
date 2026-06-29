@@ -36,5 +36,8 @@
 /coverage
 
 # Ignore teamwork preview execution outputs
-.agents/*/
+.agents/*
 
+# Do not ignore main agent files
+!.agents/AGENTS.md
+!.agents/agents/
