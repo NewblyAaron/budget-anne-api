@@ -13,4 +13,9 @@ Rails.application.routes.draw do
     post "password/forgot", to: "auth/passwords#forgot"
     post "password/reset", to: "auth/passwords#reset"
   end
+
+  resources :groups, only: [ :index, :show, :create, :update, :destroy ] do
+    resources :memberships, only: [ :create, :destroy ], controller: "group_memberships"
+    get :members, to: "group_memberships#index"
+  end
 end

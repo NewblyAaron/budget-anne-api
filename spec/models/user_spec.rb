@@ -37,6 +37,8 @@ RSpec.describe User, type: :model do
 
   describe "associations" do
     it { should have_many(:refresh_tokens).dependent(:destroy) }
+    it { should have_many(:memberships).dependent(:destroy) }
+    it { should have_many(:groups).through(:memberships) }
   end
 
   describe "callbacks" do

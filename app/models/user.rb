@@ -2,6 +2,8 @@ class User < ApplicationRecord
   has_secure_password
 
   has_many :refresh_tokens, dependent: :destroy
+  has_many :memberships, dependent: :destroy
+  has_many :groups, through: :memberships
 
   before_validation :normalize_email
 

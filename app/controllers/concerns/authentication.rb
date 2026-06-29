@@ -12,6 +12,17 @@ module Authentication
     end
   end
 
+  def current_user
+    @current_user
+  end
+
+  def current_group(group_id = nil)
+    g_id = group_id || params[:group_id] || request.headers["X-Group-Id"]
+    raise ActiveRecord::RecordNotFound, "Group not found" if g_id.blank?
+
+    @current_group ||= current_user.groups.find(g_id)
+  end
+
   private
 
   def require_authentication

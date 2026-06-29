@@ -1,0 +1,25 @@
+# Reek configuration for Rails application
+# Exclude folders that are not part of the application source code
+exclude_paths:
+  - vendor/
+  - tmp/
+  - db/migrate/
+  - .agents/
+
+detectors:
+  IrresponsibleModule:
+    enabled: false
+  FeatureEnvy:
+    enabled: false
+  TooManyStatements:
+    enabled: false
+  DuplicateMethodCall:
+    enabled: false
+  NilCheck:
+    enabled: false
+  UtilityFunction:
+    enabled: false
+  MissingSafeMethod:
+    enabled: false
+  InstanceVariableAssumption:
+    enabled: false

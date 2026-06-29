@@ -34,3 +34,7 @@
 
 # Ignore code coverage files
 /coverage
+
+# Ignore teamwork preview execution outputs
+.agents/*/
+
