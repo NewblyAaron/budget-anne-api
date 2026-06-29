@@ -19,5 +19,6 @@ Rails.application.routes.draw do
     get :members, to: "group_memberships#index"
     resources :accounts, only: [ :index, :show, :create, :update, :destroy ]
     resources :categories, only: [ :index, :show, :create, :update, :destroy ]
+    resources :transactions, only: [ :index, :show, :create, :update, :destroy ]
   end
 end

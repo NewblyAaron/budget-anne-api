@@ -7,6 +7,8 @@ class Account < ApplicationRecord
   attribute :balance, :decimal, default: 0.0
 
   belongs_to :group
+  has_many :transactions, dependent: :destroy
+  has_many :to_transactions, class_name: "Transaction", foreign_key: "to_account_id", dependent: :destroy
 
   before_validation :normalize_account_type
 

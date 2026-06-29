@@ -4,6 +4,7 @@ class User < ApplicationRecord
   has_many :refresh_tokens, dependent: :destroy
   has_many :memberships, dependent: :destroy
   has_many :groups, through: :memberships
+  has_many :transactions, dependent: :destroy
 
   before_validation :normalize_email
 

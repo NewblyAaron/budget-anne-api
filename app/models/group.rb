@@ -6,6 +6,7 @@ class Group < ApplicationRecord
   has_many :users, through: :memberships
   has_many :categories, dependent: :destroy
   has_many :accounts, dependent: :destroy
+  has_many :transactions, dependent: :destroy
 
   validates :name, presence: true
   validates :currency, presence: true, inclusion: { in: SUPPORTED_CURRENCIES }

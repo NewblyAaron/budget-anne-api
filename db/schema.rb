@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_25_021949) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_29_143000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -61,6 +61,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_25_021949) do
     t.index ["user_id"], name: "index_refresh_tokens_on_user_id"
   end
 
+  create_table "transactions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.decimal "amount", precision: 10, scale: 2, null: false
+    t.bigint "category_id"
+    t.datetime "created_at", null: false
+    t.date "date", null: false
+    t.bigint "group_id", null: false
+    t.text "note"
+    t.bigint "to_account_id"
+    t.string "transaction_type", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["account_id"], name: "index_transactions_on_account_id"
+    t.index ["category_id"], name: "index_transactions_on_category_id"
+    t.index ["date"], name: "index_transactions_on_date"
+    t.index ["group_id"], name: "index_transactions_on_group_id"
+    t.index ["to_account_id"], name: "index_transactions_on_to_account_id"
+    t.index ["transaction_type"], name: "index_transactions_on_transaction_type"
+    t.index ["user_id"], name: "index_transactions_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "display_name"
@@ -77,4 +98,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_25_021949) do
   add_foreign_key "memberships", "groups", on_delete: :cascade
   add_foreign_key "memberships", "users", on_delete: :cascade
   add_foreign_key "refresh_tokens", "users"
+  add_foreign_key "transactions", "accounts", column: "to_account_id", on_delete: :cascade
+  add_foreign_key "transactions", "accounts", on_delete: :cascade
+  add_foreign_key "transactions", "categories", on_delete: :nullify
+  add_foreign_key "transactions", "groups", on_delete: :cascade
+  add_foreign_key "transactions", "users", on_delete: :cascade
 end
