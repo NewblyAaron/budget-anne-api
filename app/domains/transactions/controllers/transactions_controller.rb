@@ -79,15 +79,16 @@ module Transactions
     private
 
     def transaction_params
-      params.require(:transaction).permit(
-        :amount,
-        :transaction_type,
-        :category_id,
-        :account_id,
-        :to_account_id,
-        :date,
-        :note
-      )
+      t = params.require(:transaction)
+      {
+        amount: t[:amount],
+        transaction_type: t[:transaction_type],
+        category_id: t[:category_id],
+        account_id: t[:account_id],
+        to_account_id: t[:to_account_id],
+        date: t[:date],
+        note: t[:note]
+      }.compact
     end
 
     def transaction_json(transaction)

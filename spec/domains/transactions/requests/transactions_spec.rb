@@ -102,6 +102,14 @@ RSpec.describe "Transactions API", type: :request do
         expect(response).to have_http_status(:created)
       end
 
+      it "ignores unpermitted parameters like user_id" do
+        params_with_extra = valid_params.deep_merge(transaction: { user_id: 9999, admin: true })
+        post "/groups/#{group.id}/transactions", params: params_with_extra, headers: headers
+        expect(response).to have_http_status(:created)
+        json = JSON.parse(response.body)
+        expect(json["user_id"]).to eq(user.id)
+      end
+
       it "returns unprocessable content for invalid parameters" do
         post "/groups/#{group.id}/transactions", params: { transaction: { amount: -50 } }, headers: headers
         expect(response).to have_http_status(:unprocessable_content)
