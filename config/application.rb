@@ -41,7 +41,8 @@ module BudgetAnne
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
 
-    # Autoload domain folders under app/domains
-    config.autoload_paths += Dir[Rails.root.join("app", "domains", "*", "{models,controllers,interactors,services,queries,forms}")]
+    # Autoload domain folders under app/domains and collapse technical layer folders
+    config.autoload_paths += %w[app/domains]
+    Rails.autoloaders.main.collapse(Dir[Rails.root.join("app/domains/*/{models,controllers,interactors,services,queries,forms}")])
   end
 end
