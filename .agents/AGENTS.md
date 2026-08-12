@@ -51,6 +51,9 @@ Setup: `bin/rails db:prepare`.
 
 All agent memories and learned preferences for this project live in this file (`AGENTS.md` at the repo root). Do **not** write project-specific memories to `~/.gemini/config/AGENTS.md` (the global user file). When recording a new memory, append it under the relevant section here, or create a new section if none fits.
 
+- **Terse mode**: Caveman full enabled. Drop articles, filler, pleasantries. Fragment OK. Technical exact. Pattern: [thing] [action] [reason]. [next step].
+
+
 ## Agents
 
 | Name | Trigger |
