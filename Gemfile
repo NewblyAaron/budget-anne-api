@@ -88,4 +88,7 @@ group :test do
   # RSpec helpers
   gem "shoulda-matchers"
   gem "rspec-its"
+
+  # RSpec github formatter
+  gem "rspec-github", require: false
 end
