@@ -13,6 +13,8 @@ Ruby version manager: **mise**. Always run Ruby, Bundler, and JS tooling (yarn, 
 | Ruby lint | `bundle exec rubocop` |
 | Ruby lint fix | `bundle exec rubocop -A` |
 | Reek | `bundle exec reek` |
+| Brakeman | `bin/brakeman --no-pager` |
+| Bundler Audit | `bundle exec bundler-audit check --update` |
 
 ## Architecture — use correct layer
 
@@ -65,6 +67,7 @@ All agent memories and learned preferences for this project live in this file (`
 | `lint-surgeon` | Stubborn lint after auto-fix |
 | `bug-researcher` | Find bug cause, trace errors |
 | `bug-excavator` | Deep bug hunt when researcher finds no lead |
+| `security-assessor` | Security assessment, static security analysis (brakeman), gem CVE check (bundler-audit) |
 
 ## Phase 1 Requirements
 
