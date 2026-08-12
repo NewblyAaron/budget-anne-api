@@ -112,7 +112,7 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
 
     it 'handles ActiveRecord::RecordInvalid' do
       get '/test_invalid', headers: headers
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(JSON.parse(response.body)['code']).to eq('validation_failed')
     end
 
