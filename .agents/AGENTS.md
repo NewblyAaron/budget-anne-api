@@ -13,6 +13,8 @@ Ruby version manager: **mise**. Always run Ruby, Bundler, and JS tooling (yarn, 
 | Ruby lint | `bundle exec rubocop` |
 | Ruby lint fix | `bundle exec rubocop -A` |
 | Reek | `bundle exec reek` |
+| Brakeman | `bin/brakeman --no-pager` |
+| Bundler Audit | `bundle exec bundler-audit check --update` |
 
 ## Architecture — use correct layer
 
@@ -51,6 +53,9 @@ Setup: `bin/rails db:prepare`.
 
 All agent memories and learned preferences for this project live in this file (`AGENTS.md` at the repo root). Do **not** write project-specific memories to `~/.gemini/config/AGENTS.md` (the global user file). When recording a new memory, append it under the relevant section here, or create a new section if none fits.
 
+- **Terse mode**: Caveman full enabled. Drop articles, filler, pleasantries. Fragment OK. Technical exact. Pattern: [thing] [action] [reason]. [next step].
+
+
 ## Agents
 
 | Name | Trigger |
@@ -62,6 +67,7 @@ All agent memories and learned preferences for this project live in this file (`
 | `lint-surgeon` | Stubborn lint after auto-fix |
 | `bug-researcher` | Find bug cause, trace errors |
 | `bug-excavator` | Deep bug hunt when researcher finds no lead |
+| `security-assessor` | Security assessment, static security analysis (brakeman), gem CVE check (bundler-audit) |
 
 ## Phase 1 Requirements
 

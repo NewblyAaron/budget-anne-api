@@ -70,6 +70,9 @@ group :development, :test do
   gem "rubocop-rails", require: false
   gem "rubocop-rails-omakase", require: false
   gem "rubocop-rspec", require: false
+
+  # Reek code smell detector
+  gem "reek", require: false
 end
 
 group :development do
@@ -85,4 +88,7 @@ group :test do
   # RSpec helpers
   gem "shoulda-matchers"
   gem "rspec-its"
+
+  # RSpec github formatter
+  gem "rspec-github", require: false
 end

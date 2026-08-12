@@ -7,6 +7,7 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
       get "test_invalid" => "test#invalid"
       get "test_missing" => "test#missing"
       get "test_auth" => "test#auth"
+      get "test_current_group" => "test#current_group_test"
     end
 
     class TestController < ApplicationController
@@ -15,7 +16,7 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
       end
 
       def invalid
-        user = User.new
+        user = Auth::User.new
         user.errors.add(:base, 'Test invalid')
         raise ActiveRecord::RecordInvalid.new(user)
       end
@@ -26,6 +27,10 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
 
       def auth
         render plain: 'success'
+      end
+
+      def current_group_test
+        render json: { id: current_group.id }
       end
     end
   end
@@ -107,7 +112,7 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
 
     it 'handles ActiveRecord::RecordInvalid' do
       get '/test_invalid', headers: headers
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(JSON.parse(response.body)['code']).to eq('validation_failed')
     end
 
@@ -115,6 +120,37 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
       get '/test_missing', headers: headers
       expect(response).to have_http_status(:bad_request)
       expect(JSON.parse(response.body)['code']).to eq('parameter_missing')
+    end
+  end
+
+  describe 'current_group helper' do
+    let(:user) { create(:user) }
+    let(:group) { create(:group) }
+    let(:token) do
+      payload = { 'user_id' => user.id, 'type' => 'access', 'exp' => 1.day.from_now.to_i }
+      JWT.encode(payload, ENV["JWT_SECRET_KEY"] || "development_secret_key_for_budget_anne_api_1234567890", "HS256")
+    end
+    let(:headers) { { 'Authorization' => "Bearer #{token}" } }
+
+    before do
+      create(:membership, group: group, user: user, role: 'member')
+    end
+
+    it 'returns group using parameter fallback' do
+      get '/test_current_group', params: { group_id: group.id }, headers: headers
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)['id']).to eq(group.id)
+    end
+
+    it 'returns group using header fallback' do
+      get '/test_current_group', headers: headers.merge('X-Group-Id' => group.id.to_s)
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)['id']).to eq(group.id)
+    end
+
+    it 'fails when no group_id is provided' do
+      get '/test_current_group', headers: headers
+      expect(response).to have_http_status(:not_found)
     end
   end
 end

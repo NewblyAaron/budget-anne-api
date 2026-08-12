@@ -40,5 +40,9 @@ module BudgetAnne
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.
     config.api_only = true
+
+    # Autoload domain folders under app/domains and collapse technical layer folders
+    config.autoload_paths += %w[app/domains]
+    Rails.autoloaders.main.collapse(Dir[Rails.root.join("app/domains/*/{models,controllers,interactors,services,queries,forms}")])
   end
 end
