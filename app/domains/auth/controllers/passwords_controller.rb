@@ -3,7 +3,7 @@ module Auth
     allow_unauthenticated_access only: [ :forgot, :reset ]
 
     def forgot
-      result = Auth::RequestPasswordReset.call(email: params[:email])
+      Auth::RequestPasswordReset.call(email: params[:email])
 
       # Always return success to prevent email enumeration
       render json: {
