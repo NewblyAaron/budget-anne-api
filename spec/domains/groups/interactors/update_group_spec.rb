@@ -36,6 +36,16 @@ RSpec.describe Groups::UpdateGroup, type: :interactor do
         expect(group.reload.settings).to eq({ "dark_mode" => false })
       end
 
+      it "updates name without updating settings" do
+        context = Groups::UpdateGroup.call(
+          group: group,
+          user: owner,
+          name: "Only Name Updated"
+        )
+        expect(context).to be_a_success
+        expect(group.reload.name).to eq("Only Name Updated")
+      end
+
       it "fails if validation fails" do
         context = Groups::UpdateGroup.call(
           group: group,
