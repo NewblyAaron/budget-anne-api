@@ -51,6 +51,20 @@ RSpec.describe Auth::User, type: :model do
   describe "password reset methods" do
     let(:saved_user) { create(:user) }
 
+    describe "#generate_reset_token" do
+      it "generates a secure token and sets reset_password_sent_at" do
+        token = saved_user.generate_reset_token
+        expect(token).to be_present
+        expect(saved_user.reset_password_token).to eq(token)
+        expect(saved_user.reset_password_sent_at).to be_within(1.second).of(Time.current)
+      end
+
+      it "returns nil if update fails" do
+        allow(saved_user).to receive(:update).and_return(false)
+        expect(saved_user.generate_reset_token).to be_nil
+      end
+    end
+
     describe "#generate_reset_token!" do
       it "generates a secure token and sets reset_password_sent_at" do
         token = saved_user.generate_reset_token!
@@ -74,6 +88,15 @@ RSpec.describe Auth::User, type: :model do
 
       it "returns false if token is not set" do
         expect(saved_user.reset_token_valid?).to be false
+      end
+    end
+
+    describe "#clear_reset_token" do
+      it "clears reset_password_token and reset_password_sent_at" do
+        saved_user.generate_reset_token!
+        expect(saved_user.clear_reset_token).to be true
+        expect(saved_user.reset_password_token).to be_nil
+        expect(saved_user.reset_password_sent_at).to be_nil
       end
     end
 
