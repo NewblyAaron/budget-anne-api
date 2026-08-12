@@ -20,7 +20,7 @@ RSpec.describe Auth::SignupUser, type: :interactor do
       it 'creates a user' do
         expect {
           Auth::SignupUser.call(valid_params)
-        }.to change(User, :count).by(1)
+        }.to change(Auth::User, :count).by(1)
       end
 
       it 'provides tokens and sets up a session' do

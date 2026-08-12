@@ -18,7 +18,7 @@ module Auth
         return context.fail!(error: "Invalid token type.")
       end
 
-      db_token = RefreshToken.find_by(jti: payload["jti"])
+      db_token = Auth::RefreshToken.find_by(jti: payload["jti"])
       if db_token
         db_token.destroy
       else

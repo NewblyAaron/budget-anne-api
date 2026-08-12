@@ -21,7 +21,7 @@ RSpec.describe Groups::RemoveMember, type: :interactor do
             membership_id: member_membership.id
           )
           expect(context).to be_a_success
-        }.to change(Membership, :count).by(-1)
+        }.to change(Groups::Membership, :count).by(-1)
       end
 
       it "fails to remove the owner themselves" do
@@ -34,7 +34,7 @@ RSpec.describe Groups::RemoveMember, type: :interactor do
           expect(context).to be_a_failure
           expect(context.error).to eq("Group owner cannot be removed. You must delete the group instead.")
           expect(context.code).to eq("cannot_remove_owner")
-        }.not_to change(Membership, :count)
+        }.not_to change(Groups::Membership, :count)
       end
     end
 
@@ -47,7 +47,7 @@ RSpec.describe Groups::RemoveMember, type: :interactor do
             membership_id: member_membership.id
           )
           expect(context).to be_a_success
-        }.to change(Membership, :count).by(-1)
+        }.to change(Groups::Membership, :count).by(-1)
       end
 
       it "cannot remove another member" do
@@ -60,7 +60,7 @@ RSpec.describe Groups::RemoveMember, type: :interactor do
           expect(context).to be_a_failure
           expect(context.error).to eq("You are not authorized to remove this member.")
           expect(context.code).to eq("unauthorized")
-        }.not_to change(Membership, :count)
+        }.not_to change(Groups::Membership, :count)
       end
     end
 
@@ -75,7 +75,7 @@ RSpec.describe Groups::RemoveMember, type: :interactor do
           expect(context).to be_a_failure
           expect(context.error).to eq("You are not authorized to remove this member.")
           expect(context.code).to eq("unauthorized")
-        }.not_to change(Membership, :count)
+        }.not_to change(Groups::Membership, :count)
       end
     end
 
@@ -94,7 +94,7 @@ RSpec.describe Groups::RemoveMember, type: :interactor do
 
     context "when destroy fails" do
       it "fails and returns error" do
-        allow_any_instance_of(Membership).to receive(:destroy).and_return(false)
+        allow_any_instance_of(Groups::Membership).to receive(:destroy).and_return(false)
 
         context = Groups::RemoveMember.call(
           group: group,

@@ -19,7 +19,7 @@ RSpec.describe Auth::LogoutUser, type: :interactor do
       it 'destroys the refresh token' do
         expect {
           Auth::LogoutUser.call(refresh_token: refresh_token)
-        }.to change(RefreshToken, :count).by(-1)
+        }.to change(Auth::RefreshToken, :count).by(-1)
       end
     end
 
@@ -50,7 +50,7 @@ RSpec.describe Auth::LogoutUser, type: :interactor do
 
     context 'when token is not found in database' do
       it 'fails' do
-        RefreshToken.destroy_all
+        Auth::RefreshToken.destroy_all
         context = Auth::LogoutUser.call(refresh_token: refresh_token)
         expect(context).to be_a_failure
         expect(context.error).to eq("Token not found or already logged out.")

@@ -20,9 +20,9 @@ RSpec.describe Groups::DestroyGroup, type: :interactor do
         expect {
           context = Groups::DestroyGroup.call(group: group, user: owner)
           expect(context).to be_a_success
-        }.to change(Group, :count).by(-1)
-         .and change(Membership, :count).by(-2)
-         .and change(Category, :count).by(-2)
+        }.to change(Groups::Group, :count).by(-1)
+         .and change(Groups::Membership, :count).by(-2)
+         .and change(Categories::Category, :count).by(-2)
       end
 
       it "fails if destroy fails" do
@@ -42,7 +42,7 @@ RSpec.describe Groups::DestroyGroup, type: :interactor do
           expect(context).to be_a_failure
           expect(context.error).to eq("You are not authorized to delete this group.")
           expect(context.code).to eq("unauthorized")
-        }.not_to change(Group, :count)
+        }.not_to change(Groups::Group, :count)
       end
     end
 
@@ -53,7 +53,7 @@ RSpec.describe Groups::DestroyGroup, type: :interactor do
           expect(context).to be_a_failure
           expect(context.error).to eq("You are not authorized to delete this group.")
           expect(context.code).to eq("unauthorized")
-        }.not_to change(Group, :count)
+        }.not_to change(Groups::Group, :count)
       end
     end
   end

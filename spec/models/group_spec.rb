@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe Group, type: :model do
+RSpec.describe Groups::Group, type: :model do
   describe "validations" do
     it "validates presence of name" do
       expect(described_class.new).to validate_presence_of(:name)

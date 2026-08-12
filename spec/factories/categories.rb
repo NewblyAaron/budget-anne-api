@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
-  factory :category do
+  factory :category, class: "Categories::Category" do
     sequence(:name) { |n| "Category #{n}" }
     association :group
 

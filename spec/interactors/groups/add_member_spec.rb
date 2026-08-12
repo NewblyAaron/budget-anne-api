@@ -24,7 +24,7 @@ RSpec.describe Groups::AddMember, type: :interactor do
           expect(context).to be_a_success
           expect(context.membership.role).to eq("member")
           expect(context.membership.user).to eq(invitee)
-        }.to change(Membership, :count).by(1)
+        }.to change(Groups::Membership, :count).by(1)
       end
 
       it "fails if email is blank" do
@@ -72,7 +72,7 @@ RSpec.describe Groups::AddMember, type: :interactor do
           expect(context).to be_a_failure
           expect(context.error).to eq("You are not authorized to add members to this group.")
           expect(context.code).to eq("unauthorized")
-        }.not_to change(Membership, :count)
+        }.not_to change(Groups::Membership, :count)
       end
     end
 
@@ -87,7 +87,7 @@ RSpec.describe Groups::AddMember, type: :interactor do
           expect(context).to be_a_failure
           expect(context.error).to eq("You are not authorized to add members to this group.")
           expect(context.code).to eq("unauthorized")
-        }.not_to change(Membership, :count)
+        }.not_to change(Groups::Membership, :count)
       end
     end
   end

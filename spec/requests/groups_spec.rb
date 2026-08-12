@@ -86,7 +86,7 @@ RSpec.describe "Groups API", type: :request do
         it "creates a new group and returns status created" do
           expect {
             post "/groups", params: valid_params, headers: headers
-          }.to change(Group, :count).by(1).and change(Membership, :count).by(1)
+          }.to change(Groups::Group, :count).by(1).and change(Groups::Membership, :count).by(1)
 
           expect(response).to have_http_status(:created)
           json = JSON.parse(response.body)
@@ -169,13 +169,13 @@ RSpec.describe "Groups API", type: :request do
         it "deletes the group" do
           expect {
             delete "/groups/#{group.id}", headers: headers
-          }.to change(Group, :count).by(-1)
+          }.to change(Groups::Group, :count).by(-1)
 
           expect(response).to have_http_status(:ok)
         end
 
         it "returns unprocessable content if deletion fails" do
-          allow_any_instance_of(Group).to receive(:destroy).and_return(false)
+          allow_any_instance_of(Groups::Group).to receive(:destroy).and_return(false)
           delete "/groups/#{group.id}", headers: headers
           expect(response).to have_http_status(:unprocessable_content)
           json = JSON.parse(response.body)

@@ -21,8 +21,8 @@ RSpec.describe Auth::RefreshSession, type: :interactor do
       it 'replaces the old token in database' do
         expect {
           Auth::RefreshSession.call(refresh_token: refresh_token)
-        }.to change(RefreshToken, :count).by(0)
-        expect(RefreshToken.exists?(jti: payload["jti"])).to be false
+        }.to change(Auth::RefreshToken, :count).by(0)
+        expect(Auth::RefreshToken.exists?(jti: payload["jti"])).to be false
       end
     end
 
@@ -62,7 +62,7 @@ RSpec.describe Auth::RefreshSession, type: :interactor do
 
     context 'when token does not exist in database' do
       it 'fails and does not destroy anything since token is nil' do
-        RefreshToken.destroy_all
+        Auth::RefreshToken.destroy_all
         context = Auth::RefreshSession.call(refresh_token: refresh_token)
         expect(context).to be_a_failure
         expect(context.error).to eq("Refresh token is invalid or expired.")
@@ -71,14 +71,14 @@ RSpec.describe Auth::RefreshSession, type: :interactor do
 
     context 'when token exists but is expired in database' do
       it 'fails and destroys the expired token' do
-        db_token = RefreshToken.find_by(jti: payload["jti"])
+        db_token = Auth::RefreshToken.find_by(jti: payload["jti"])
         db_token.update!(expires_at: 1.minute.ago)
 
         expect {
           context = Auth::RefreshSession.call(refresh_token: refresh_token)
           expect(context).to be_a_failure
           expect(context.error).to eq("Refresh token is invalid or expired.")
-        }.to change(RefreshToken, :count).by(-1)
+        }.to change(Auth::RefreshToken, :count).by(-1)
       end
     end
   end

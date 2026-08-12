@@ -43,7 +43,7 @@ RSpec.describe "Accounts API", type: :request do
         it "creates a wallet account successfully (F1-T1-1)" do
           expect {
             post "/groups/#{group.id}/accounts", params: { account: { name: "My Wallet", account_type: "wallet", balance: 100.0 } }.to_json, headers: auth_headers(owner)
-          }.to change(Account, :count).by(1)
+          }.to change(Accounts::Account, :count).by(1)
           expect(response).to have_http_status(:created)
           json = JSON.parse(response.body)
           expect(json["name"]).to eq("My Wallet")
@@ -58,7 +58,7 @@ RSpec.describe "Accounts API", type: :request do
         it "creates a bank_account account successfully (F1-T1-2 / F4-T1-1)" do
           expect {
             post "/groups/#{group.id}/accounts", params: { account: { name: "Savings", account_type: "bank_account", balance: 1500.0 } }.to_json, headers: auth_headers(member)
-          }.to change(Account, :count).by(1)
+          }.to change(Accounts::Account, :count).by(1)
           expect(response).to have_http_status(:created)
           json = JSON.parse(response.body)
           expect(json["name"]).to eq("Savings")
@@ -257,7 +257,7 @@ RSpec.describe "Accounts API", type: :request do
         it "deletes the account (F4-T1-5)" do
           expect {
             delete "/groups/#{group.id}/accounts/#{account.id}", headers: auth_headers(member)
-          }.to change(Account, :count).by(-1)
+          }.to change(Accounts::Account, :count).by(-1)
           expect(response).to have_http_status(:ok)
         end
       end
@@ -268,7 +268,7 @@ RSpec.describe "Accounts API", type: :request do
         it "deletes the account (F1-T1-6)" do
           expect {
             delete "/groups/#{group.id}/accounts/#{owner_account.id}", headers: auth_headers(owner)
-          }.to change(Account, :count).by(-1)
+          }.to change(Accounts::Account, :count).by(-1)
           expect(response).to have_http_status(:ok)
         end
       end
@@ -306,11 +306,11 @@ RSpec.describe "Accounts API", type: :request do
 
       expect {
         delete "/groups/#{group.id}/accounts/#{account.id}", headers: auth_headers(owner)
-      }.to change(Account, :count).by(-1).and change(Category, :count).by(0)
+      }.to change(Accounts::Account, :count).by(-1).and change(Categories::Category, :count).by(0)
 
       expect {
         delete "/groups/#{group.id}/categories/#{category.id}", headers: auth_headers(owner)
-      }.to change(Category, :count).by(-1).and change(Account, :count).by(0)
+      }.to change(Categories::Category, :count).by(-1).and change(Accounts::Account, :count).by(0)
     end
 
     # [F-T4-1: Group Onboarding]

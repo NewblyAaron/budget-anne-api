@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe User, type: :model do
+RSpec.describe Auth::User, type: :model do
   subject(:user) do
     build(
       :user,

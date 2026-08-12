@@ -97,7 +97,7 @@ RSpec.describe "Transactions API", type: :request do
       it "creates a transaction" do
         expect {
           post "/groups/#{group.id}/transactions", params: valid_params, headers: headers
-        }.to change(Transaction, :count).by(1)
+        }.to change(Transactions::Transaction, :count).by(1)
 
         expect(response).to have_http_status(:created)
       end
@@ -143,7 +143,7 @@ RSpec.describe "Transactions API", type: :request do
       it "deletes the transaction" do
         expect {
           delete "/groups/#{group.id}/transactions/#{tx.id}", headers: headers
-        }.to change(Transaction, :count).by(-1)
+        }.to change(Transactions::Transaction, :count).by(-1)
 
         expect(response).to have_http_status(:ok)
       end

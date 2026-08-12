@@ -51,7 +51,7 @@ RSpec.describe "Categories API", type: :request do
         it "creates a category (F2-T1-1)" do
           expect {
             post "/groups/#{group.id}/categories", params: valid_params, headers: auth_headers(owner)
-          }.to change(Category, :count).by(1)
+          }.to change(Categories::Category, :count).by(1)
           expect(response).to have_http_status(:created)
           expect(JSON.parse(response.body)["name"]).to eq("Entertainment")
         end
@@ -77,7 +77,7 @@ RSpec.describe "Categories API", type: :request do
 
           expect {
             post "/groups/#{group.id}/categories", params: { category: { name: "Health" } }.to_json, headers: auth_headers(owner)
-          }.to change(Category, :count).by(1)
+          }.to change(Categories::Category, :count).by(1)
           expect(response).to have_http_status(:created)
         end
       end
@@ -252,7 +252,7 @@ RSpec.describe "Categories API", type: :request do
         it "deletes the category (F2-T1-5)" do
           expect {
             delete "/groups/#{group.id}/categories/#{category.id}", headers: auth_headers(owner)
-          }.to change(Category, :count).by(-1)
+          }.to change(Categories::Category, :count).by(-1)
           expect(response).to have_http_status(:ok)
         end
       end
@@ -266,10 +266,10 @@ RSpec.describe "Categories API", type: :request do
     it "seeds exactly 4 categories with correct names on group creation (F3-T1-1 / F3-T1-4 / F3-T1-5)" do
       expect {
         post "/groups", params: { name: "Family", currency: "PHP" }.to_json, headers: auth_headers(owner)
-      }.to change(Group, :count).by(1).and change(Category, :count).by(4)
+      }.to change(Groups::Group, :count).by(1).and change(Categories::Category, :count).by(4)
 
       group_id = JSON.parse(response.body)["id"]
-      seeded_names = Category.where(group_id: group_id).pluck(:name)
+      seeded_names = Categories::Category.where(group_id: group_id).pluck(:name)
       expect(seeded_names).to contain_exactly("Groceries", "Utilities", "Rent", "Salary")
     end
 
@@ -283,16 +283,16 @@ RSpec.describe "Categories API", type: :request do
       post "/groups", params: { name: "Group 2", currency: "PHP" }.to_json, headers: auth_headers(owner)
       g2_id = JSON.parse(response.body)["id"]
 
-      expect(Category.where(group_id: g1_id).count).to eq(4)
-      expect(Category.where(group_id: g2_id).count).to eq(4)
-      expect(Category.where(group_id: g1_id).pluck(:id)).not_to include(*Category.where(group_id: g2_id).pluck(:id))
+      expect(Categories::Category.where(group_id: g1_id).count).to eq(4)
+      expect(Categories::Category.where(group_id: g2_id).count).to eq(4)
+      expect(Categories::Category.where(group_id: g1_id).pluck(:id)).not_to include(*Categories::Category.where(group_id: g2_id).pluck(:id))
     end
 
     # [F3-T2-1] Creating a group with a blank name does not seed categories (transaction rollback).
     it "rolls back category creation if group creation fails (F3-T2-1 / F3-T2-5)" do
       expect {
         post "/groups", params: { name: "", currency: "PHP" }.to_json, headers: auth_headers(owner)
-      }.to change(Group, :count).by(0).and change(Category, :count).by(0)
+      }.to change(Groups::Group, :count).by(0).and change(Categories::Category, :count).by(0)
       expect(response).to have_http_status(:unprocessable_content)
     end
 
@@ -300,7 +300,7 @@ RSpec.describe "Categories API", type: :request do
     it "works with extreme group names (F3-T2-3)" do
       expect {
         post "/groups", params: { name: "A" * 100 + "!@#$%", currency: "PHP" }.to_json, headers: auth_headers(owner)
-      }.to change(Group, :count).by(1).and change(Category, :count).by(4)
+      }.to change(Groups::Group, :count).by(1).and change(Categories::Category, :count).by(4)
     end
 
     # [F3-T2-4] Creating group via interactor also seeds default categories (verifying integration).

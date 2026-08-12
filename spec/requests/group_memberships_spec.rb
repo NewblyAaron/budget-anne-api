@@ -74,7 +74,7 @@ RSpec.describe "Group Memberships API", type: :request do
           it "adds the member to the group" do
             expect {
               post "/groups/#{group.id}/memberships", params: { email: "invitee@example.com" }, headers: owner_headers
-            }.to change(Membership, :count).by(1)
+            }.to change(Groups::Membership, :count).by(1)
 
             expect(response).to have_http_status(:created)
             json = JSON.parse(response.body)
@@ -127,7 +127,7 @@ RSpec.describe "Group Memberships API", type: :request do
         it "removes a member successfully" do
           expect {
             delete "/groups/#{group.id}/memberships/#{member_membership.id}", headers: owner_headers
-          }.to change(Membership, :count).by(-1)
+          }.to change(Groups::Membership, :count).by(-1)
 
           expect(response).to have_http_status(:ok)
         end
@@ -142,7 +142,7 @@ RSpec.describe "Group Memberships API", type: :request do
         it "can leave the group" do
           expect {
             delete "/groups/#{group.id}/memberships/#{member_membership.id}", headers: member_headers
-          }.to change(Membership, :count).by(-1)
+          }.to change(Groups::Membership, :count).by(-1)
 
           expect(response).to have_http_status(:ok)
         end

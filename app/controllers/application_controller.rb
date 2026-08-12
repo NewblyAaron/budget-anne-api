@@ -1,4 +1,4 @@
 class ApplicationController < ActionController::API
-  include Authentication
+  include Auth::Authenticatable
   include ErrorHandling
 end

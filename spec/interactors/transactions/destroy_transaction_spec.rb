@@ -21,7 +21,7 @@ RSpec.describe Transactions::DestroyTransaction, type: :interactor do
       it "succeeds destroying any transaction in the group" do
         context = described_class.call(transaction: transaction, user: owner)
         expect(context).to be_a_success
-        expect(Transaction.exists?(transaction.id)).to be false
+        expect(Transactions::Transaction.exists?(transaction.id)).to be false
       end
     end
 
@@ -29,7 +29,7 @@ RSpec.describe Transactions::DestroyTransaction, type: :interactor do
       it "succeeds destroying their own transaction" do
         context = described_class.call(transaction: transaction, user: member)
         expect(context).to be_a_success
-        expect(Transaction.exists?(transaction.id)).to be false
+        expect(Transactions::Transaction.exists?(transaction.id)).to be false
       end
 
       it "fails destroying another user's transaction" do

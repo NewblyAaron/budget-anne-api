@@ -21,7 +21,7 @@ RSpec.describe Auth::LoginUser, type: :interactor do
       end
 
       it 'creates a refresh token in the database' do
-        expect { context }.to change(RefreshToken, :count).by(1)
+        expect { context }.to change(Auth::RefreshToken, :count).by(1)
       end
     end
 

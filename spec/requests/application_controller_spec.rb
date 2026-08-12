@@ -16,7 +16,7 @@ RSpec.describe "ApplicationController Exceptions", type: :request do
       end
 
       def invalid
-        user = User.new
+        user = Auth::User.new
         user.errors.add(:base, 'Test invalid')
         raise ActiveRecord::RecordInvalid.new(user)
       end

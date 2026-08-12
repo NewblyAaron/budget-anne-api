@@ -6,7 +6,7 @@ module Groups
 
     def call
       ApplicationRecord.transaction do
-        group = Group.new(
+        group = Groups::Group.new(
           name: context.name,
           currency: context.currency
         )

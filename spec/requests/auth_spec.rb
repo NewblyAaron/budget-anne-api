@@ -18,7 +18,7 @@ RSpec.describe "Authentication API", type: :request do
       it "creates a new user and returns tokens" do
         expect {
           post "/auth/signup", params: signup_params
-        }.to change(User, :count).by(1)
+        }.to change(Auth::User, :count).by(1)
 
         expect(response).to have_http_status(:created)
         json = JSON.parse(response.body)
@@ -27,7 +27,7 @@ RSpec.describe "Authentication API", type: :request do
         expect(json["refresh_token"]).to be_present
 
         # Verify refresh token exists in DB
-        created_user = User.find_by(email: "newuser@example.com")
+        created_user = Auth::User.find_by(email: "newuser@example.com")
         expect(created_user.refresh_tokens.count).to eq(1)
       end
     end
@@ -36,7 +36,7 @@ RSpec.describe "Authentication API", type: :request do
       it "creates a new user and returns tokens" do
         expect {
           post "/auth/signup", params: { registration: signup_params }
-        }.to change(User, :count).by(1)
+        }.to change(Auth::User, :count).by(1)
         expect(response).to have_http_status(:created)
       end
     end
@@ -44,6 +44,13 @@ RSpec.describe "Authentication API", type: :request do
     context "with invalid parameters" do
       it "returns validation errors" do
         post "/auth/signup", params: signup_params.merge(email: "invalid-email")
+        expect(response).to have_http_status(:unprocessable_content)
+        json = JSON.parse(response.body)
+        expect(json["error"]).to include("Email is invalid")
+      end
+
+      it "returns validation errors for missing at sign" do
+        post "/auth/signup", params: signup_params.merge(email: "invalidemail")
         expect(response).to have_http_status(:unprocessable_content)
         json = JSON.parse(response.body)
         expect(json["error"]).to include("Email is invalid")
@@ -96,7 +103,7 @@ RSpec.describe "Authentication API", type: :request do
       it "rotates the refresh token and returns new tokens" do
         expect {
           post "/auth/refresh", params: { refresh_token: refresh_token }
-        }.to change(RefreshToken, :count).by(0) # Old destroyed, new created => net change 0
+        }.to change(Auth::RefreshToken, :count).by(0) # Old destroyed, new created => net change 0
 
         expect(response).to have_http_status(:ok)
         json = JSON.parse(response.body)
@@ -104,7 +111,7 @@ RSpec.describe "Authentication API", type: :request do
         expect(json["refresh_token"]).to be_present
 
         # Verify old token is gone, new is created
-        expect(RefreshToken.exists?(jti: refresh_payload[:jti])).to be false
+        expect(Auth::RefreshToken.exists?(jti: refresh_payload[:jti])).to be false
       end
     end
 
@@ -128,10 +135,10 @@ RSpec.describe "Authentication API", type: :request do
       it "logs out and destroys the refresh token" do
         expect {
           delete "/auth/logout", params: { refresh_token: refresh_token }
-        }.to change(RefreshToken, :count).by(-1)
+        }.to change(Auth::RefreshToken, :count).by(-1)
 
         expect(response).to have_http_status(:ok)
-        expect(RefreshToken.exists?(jti: refresh_payload[:jti])).to be false
+        expect(Auth::RefreshToken.exists?(jti: refresh_payload[:jti])).to be false
       end
     end
 

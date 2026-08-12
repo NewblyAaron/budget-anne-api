@@ -24,7 +24,7 @@ module Groups
       end
 
       # 2. Find invitee user by email
-      invitee = User.find_by(email: email.to_s.strip.downcase)
+      invitee = Auth::User.find_by(email: email.to_s.strip.downcase)
       if invitee.nil?
         context.fail!(
           error: "User not found with this email.",

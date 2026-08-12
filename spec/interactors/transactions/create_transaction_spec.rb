@@ -28,7 +28,7 @@ RSpec.describe Transactions::CreateTransaction, type: :interactor do
       it "creates a transaction" do
         expect {
           described_class.call(group: group, user: user, params: valid_params)
-        }.to change(Transaction, :count).by(1)
+        }.to change(Transactions::Transaction, :count).by(1)
       end
 
       it "updates the account balance" do
@@ -50,7 +50,7 @@ RSpec.describe Transactions::CreateTransaction, type: :interactor do
       it "does not create a transaction" do
         expect {
           described_class.call(group: group, user: user, params: invalid_params)
-        }.not_to change(Transaction, :count)
+        }.not_to change(Transactions::Transaction, :count)
       end
     end
   end

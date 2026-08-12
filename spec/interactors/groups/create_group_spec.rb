@@ -20,15 +20,15 @@ RSpec.describe Groups::CreateGroup, type: :interactor do
       it "creates a group" do
         expect {
           Groups::CreateGroup.call(valid_params)
-        }.to change(Group, :count).by(1)
+        }.to change(Groups::Group, :count).by(1)
       end
 
       it "creates an owner membership" do
         expect {
           Groups::CreateGroup.call(valid_params)
-        }.to change(Membership, :count).by(1)
+        }.to change(Groups::Membership, :count).by(1)
 
-        group = Group.last
+        group = Groups::Group.last
         membership = group.memberships.first
         expect(membership.user).to eq(user)
         expect(membership.role).to eq("owner")
@@ -37,9 +37,9 @@ RSpec.describe Groups::CreateGroup, type: :interactor do
       it "seeds default categories" do
         expect {
           Groups::CreateGroup.call(valid_params)
-        }.to change(Category, :count).by(4)
+        }.to change(Categories::Category, :count).by(4)
 
-        group = Group.last
+        group = Groups::Group.last
         expect(group.categories.pluck(:name)).to match_array(Groups::CreateGroup::DEFAULT_CATEGORIES)
       end
     end
@@ -55,31 +55,31 @@ RSpec.describe Groups::CreateGroup, type: :interactor do
 
     context "with invalid membership parameters" do
       it "fails and rolls back group creation if membership fails" do
-        allow_any_instance_of(Membership).to receive(:save).and_return(false)
-        allow_any_instance_of(Membership).to receive_message_chain(:errors, :full_messages, :to_sentence).and_return("Membership error")
-        allow_any_instance_of(Membership).to receive_message_chain(:errors, :messages).and_return({ base: [ "Membership error" ] })
+        allow_any_instance_of(Groups::Membership).to receive(:save).and_return(false)
+        allow_any_instance_of(Groups::Membership).to receive_message_chain(:errors, :full_messages, :to_sentence).and_return("Membership error")
+        allow_any_instance_of(Groups::Membership).to receive_message_chain(:errors, :messages).and_return({ base: [ "Membership error" ] })
 
         expect {
           context = Groups::CreateGroup.call(valid_params)
           expect(context).to be_a_failure
           expect(context.error).to eq("Membership error")
-        }.not_to change(Group, :count)
+        }.not_to change(Groups::Group, :count)
       end
     end
 
     context "with invalid category parameters" do
       it "fails and rolls back group and membership creation if category seeding fails" do
-        allow_any_instance_of(Category).to receive(:save).and_return(false)
-        allow_any_instance_of(Category).to receive_message_chain(:errors, :full_messages, :to_sentence).and_return("Category error")
-        allow_any_instance_of(Category).to receive_message_chain(:errors, :messages).and_return({ base: [ "Category error" ] })
+        allow_any_instance_of(Categories::Category).to receive(:save).and_return(false)
+        allow_any_instance_of(Categories::Category).to receive_message_chain(:errors, :full_messages, :to_sentence).and_return("Category error")
+        allow_any_instance_of(Categories::Category).to receive_message_chain(:errors, :messages).and_return({ base: [ "Category error" ] })
 
         expect {
           expect {
             context = Groups::CreateGroup.call(valid_params)
             expect(context).to be_a_failure
             expect(context.error).to eq("Category error")
-          }.not_to change(Group, :count)
-        }.not_to change(Membership, :count)
+          }.not_to change(Groups::Group, :count)
+        }.not_to change(Groups::Membership, :count)
       end
 
       context "when category validation fails (e.g. blank name)" do
@@ -93,8 +93,8 @@ RSpec.describe Groups::CreateGroup, type: :interactor do
               context = Groups::CreateGroup.call(valid_params)
               expect(context).to be_a_failure
               expect(context.error).to include("Name can't be blank")
-            }.not_to change(Group, :count)
-          }.not_to change(Membership, :count)
+            }.not_to change(Groups::Group, :count)
+          }.not_to change(Groups::Membership, :count)
         end
       end
 
@@ -109,8 +109,8 @@ RSpec.describe Groups::CreateGroup, type: :interactor do
               context = Groups::CreateGroup.call(valid_params)
               expect(context).to be_a_failure
               expect(context.error).to include("Name has already been taken")
-            }.not_to change(Group, :count)
-          }.not_to change(Membership, :count)
+            }.not_to change(Groups::Group, :count)
+          }.not_to change(Groups::Membership, :count)
         end
       end
     end

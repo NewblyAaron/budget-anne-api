@@ -5,7 +5,7 @@ module Auth
     include AuthHelper
 
     def call
-      user = User.find_by(email: context.email&.strip&.downcase)
+      user = Auth::User.find_by(email: context.email&.strip&.downcase)
 
       if user&.authenticate(context.password)
         access_token = encode_token(access_payload(user))

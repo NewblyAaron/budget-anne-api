@@ -7,7 +7,7 @@ module Auth
         return context.fail!(error: "Reset token is missing.")
       end
 
-      user = User.find_by(reset_password_token: context.token)
+      user = Auth::User.find_by(reset_password_token: context.token)
 
       if user.nil? || !user.reset_token_valid?
         return context.fail!(error: "Reset token is invalid or has expired.")

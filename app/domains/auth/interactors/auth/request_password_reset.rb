@@ -4,7 +4,7 @@ module Auth
 
     def call
       email = context.email.to_s.strip.downcase
-      user = User.find_by(email: email)
+      user = Auth::User.find_by(email: email)
 
       if user
         token = user.generate_reset_token!

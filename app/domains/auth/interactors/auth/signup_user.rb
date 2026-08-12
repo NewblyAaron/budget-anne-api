@@ -5,7 +5,7 @@ module Auth
     include AuthHelper
 
     def call
-      user = User.new(
+      user = Auth::User.new(
         display_name: context.display_name,
         email: context.email,
         password: context.password,

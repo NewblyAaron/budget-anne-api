@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :group do
+  factory :group, class: "Groups::Group" do
     sequence(:name) { |n| "Group #{n}" }
     currency { "PHP" }
     settings { {} }

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Transaction, type: :model do
+RSpec.describe Transactions::Transaction, type: :model do
   describe "associations" do
     it "belongs to a group" do
       expect(described_class.new).to belong_to(:group)
@@ -17,7 +17,7 @@ RSpec.describe Transaction, type: :model do
     end
 
     it "belongs to to_account (optional)" do
-      expect(described_class.new).to belong_to(:to_account).class_name("Account").optional
+      expect(described_class.new).to belong_to(:to_account).class_name("Accounts::Account").optional
     end
 
     it "belongs to a category (optional)" do

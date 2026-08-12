@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Account, type: :model do
+RSpec.describe Accounts::Account, type: :model do
   describe "associations" do
     it "belongs to a group" do
       expect(described_class.new).to belong_to(:group)
