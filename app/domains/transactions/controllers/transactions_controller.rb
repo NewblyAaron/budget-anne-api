@@ -21,7 +21,7 @@ module Transactions
         transactions = transactions.where(user_id: params[:user_id])
       end
 
-      render json: transactions.map { |t| transaction_json(t) }, status: :ok
+      render json: transactions.map { |transaction| transaction_json(transaction) }, status: :ok
     end
 
     def show
@@ -79,15 +79,15 @@ module Transactions
     private
 
     def transaction_params
-      t = params.require(:transaction)
+      raw_params = params.require(:transaction)
       {
-        amount: t[:amount],
-        transaction_type: t[:transaction_type],
-        category_id: t[:category_id],
-        account_id: t[:account_id],
-        to_account_id: t[:to_account_id],
-        date: t[:date],
-        note: t[:note]
+        amount: raw_params[:amount],
+        transaction_type: raw_params[:transaction_type],
+        category_id: raw_params[:category_id],
+        account_id: raw_params[:account_id],
+        to_account_id: raw_params[:to_account_id],
+        date: raw_params[:date],
+        note: raw_params[:note]
       }.compact
     end
 

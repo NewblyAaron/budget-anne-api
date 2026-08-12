@@ -18,7 +18,7 @@ module Auth
     end
 
     def current_group(group_id = nil)
-      g_id = group_id || params[:group_id] || request.headers["X-Group-Id"]
+      g_id = [group_id, params[:group_id], request.headers["X-Group-Id"]].compact_blank.first
       raise ActiveRecord::RecordNotFound, "Group not found" if g_id.blank?
 
       @current_group ||= current_user.groups.find(g_id)

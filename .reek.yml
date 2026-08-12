@@ -9,17 +9,17 @@ exclude_paths:
 detectors:
   IrresponsibleModule:
     enabled: false
+  UtilityFunction:
+    enabled: false
+  InstanceVariableAssumption:
+    enabled: false
+  NilCheck:
+    enabled: false
   FeatureEnvy:
     enabled: false
   TooManyStatements:
     enabled: false
   DuplicateMethodCall:
     enabled: false
-  NilCheck:
-    enabled: false
-  UtilityFunction:
-    enabled: false
-  MissingSafeMethod:
-    enabled: false
-  InstanceVariableAssumption:
+  RepeatedConditional:
     enabled: false

@@ -18,7 +18,7 @@ module Groups
           )
 
           if membership.save
-            seed_categories!(group)
+            seed_categories(group)
             context.group = group
           else
             context.fail!(
@@ -37,7 +37,7 @@ module Groups
 
     private
 
-    def seed_categories!(group)
+    def seed_categories(group)
       DEFAULT_CATEGORIES.each do |name|
         category = group.categories.new(name: name)
         next if category.save

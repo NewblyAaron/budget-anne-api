@@ -16,6 +16,13 @@ module Auth
     validates :password, length: { minimum: 8 }, allow_nil: true
 
     # Generate and save a secure password reset token
+    def generate_reset_token
+      raw_token = SecureRandom.hex(20)
+      return nil unless update(reset_password_token: raw_token, reset_password_sent_at: Time.current)
+
+      raw_token
+    end
+
     def generate_reset_token!
       raw_token = SecureRandom.hex(20)
       update!(
@@ -31,6 +38,13 @@ module Auth
     end
 
     # Clear password reset fields
+    def clear_reset_token
+      update(
+        reset_password_token: nil,
+        reset_password_sent_at: nil
+      )
+    end
+
     def clear_reset_token!
       update!(
         reset_password_token: nil,

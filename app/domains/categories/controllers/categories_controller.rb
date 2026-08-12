@@ -2,7 +2,7 @@
 
 module Categories
   class CategoriesController < ApplicationController
-    before_action :require_owner!, only: [ :create, :update, :destroy ]
+    before_action :require_owner, only: [ :create, :update, :destroy ]
 
     def index
       group = current_group
@@ -47,7 +47,7 @@ module Categories
 
     private
 
-    def require_owner!
+    def require_owner
       group = current_group
       membership = group.memberships.find_by!(user: current_user)
       return if membership.role == "owner"
