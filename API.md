@@ -736,3 +736,239 @@ Delete a transaction.
     "message": "Transaction successfully deleted."
   }
   ```
+
+---
+
+## Recurring Transactions API
+
+Requires authentication headers.
+
+### 1. List Recurring Transactions
+List all recurring transactions set up in the group.
+
+- **URL**: `/groups/:group_id/recurring-transactions`
+- **Method**: `GET`
+- **Response** (Status: `200 OK`):
+  ```json
+  [
+    {
+      "id": 1,
+      "name": "Netflix Subscription",
+      "amount": "15.99",
+      "transaction_type": "expense",
+      "frequency": "monthly",
+      "start_date": "2026-08-01",
+      "next_due_date": "2026-09-01",
+      "auto_logged": true,
+      "category_id": 1,
+      "account_id": 1,
+      "to_account_id": null,
+      "user_id": 1,
+      "group_id": 1,
+      "note": "Shared account",
+      "created_at": "2026-08-01T00:00:00.000Z",
+      "updated_at": "2026-08-01T00:00:00.000Z"
+    }
+  ]
+  ```
+
+### 2. Show Recurring Transaction
+Retrieve details of a specific recurring transaction.
+
+- **URL**: `/groups/:group_id/recurring-transactions/:id`
+- **Method**: `GET`
+- **Response** (Status: `200 OK`):
+  ```json
+  {
+    "id": 1,
+    "name": "Netflix Subscription",
+    "amount": "15.99",
+    "transaction_type": "expense",
+    "frequency": "monthly",
+    "start_date": "2026-08-01",
+    "next_due_date": "2026-09-01",
+    "auto_logged": true,
+    "category_id": 1,
+    "account_id": 1,
+    "to_account_id": null,
+    "user_id": 1,
+    "group_id": 1,
+    "note": "Shared account",
+    "created_at": "2026-08-01T00:00:00.000Z",
+    "updated_at": "2026-08-01T00:00:00.000Z"
+  }
+  ```
+
+### 3. Create Recurring Transaction
+Set up a new recurring transaction.
+- **URL**: `/groups/:group_id/recurring-transactions`
+- **Method**: `POST`
+- **Payload**:
+  Must be wrapped under `recurring_transaction`.
+  ```json
+  {
+    "recurring_transaction": {
+      "name": "Monthly Salary",
+      "amount": 3500.00,
+      "transaction_type": "income",
+      "frequency": "monthly",
+      "start_date": "2026-08-01",
+      "account_id": 1,
+      "auto_logged": true
+    }
+  }
+  ```
+- **Response** (Status: `21 Created`):
+  ```json
+  {
+    "id": 2,
+    "name": "Monthly Salary",
+    "amount": "3500.0",
+    "transaction_type": "income",
+    "frequency": "monthly",
+    "start_date": "2026-08-01",
+    "next_due_date": "2026-08-01",
+    "auto_logged": true,
+    "category_id": null,
+    "account_id": 1,
+    "to_account_id": null,
+    "user_id": 1,
+    "group_id": 1,
+    "note": null,
+    "created_at": "2026-08-01T00:00:00.000Z",
+    "updated_at": "2026-08-01T00:00:00.000Z"
+  }
+  ```
+
+### 4. Update Recurring Transaction
+Edit a recurring transaction.
+- **Owners** can update any recurring transaction in the group.
+- **Members** can update recurring transactions they created.
+
+- **URL**: `/groups/:group_id/recurring-transactions/:id`
+- **Method**: `PATCH` / `PUT`
+- **Payload**:
+  ```json
+  {
+    "recurring_transaction": {
+      "amount": 18.99
+    }
+  }
+  ```
+- **Response** (Status: `200 OK`):
+  ```json
+  {
+    "id": 1,
+    "amount": "18.99"
+  }
+  ```
+
+### 5. Delete Recurring Transaction
+Delete a recurring transaction.
+- **Owners** can delete any recurring transaction in the group.
+- **Members** can delete recurring transactions they created.
+
+- **URL**: `/groups/:group_id/recurring-transactions/:id`
+- **Method**: `DELETE`
+- **Response** (Status: `200 OK`):
+  ```json
+  {
+    "message": "Recurring transaction successfully deleted."
+  }
+  ```
+
+### 6. Manually Log Reminder Transaction
+Manually record a reminder-based recurring transaction into the ledger and advance its next due date. Accepts optional overriding `amount`, `date`, or `note`.
+
+- **URL**: `/groups/:group_id/recurring-transactions/:id/log`
+- **Method**: `POST`
+- **Payload** (Optional):
+  ```json
+  {
+    "amount": 125.50,
+    "note": "Adjusted July bill"
+  }
+  ```
+- **Response** (Status: `201 Created`):
+  ```json
+  {
+    "transaction": {
+      "id": 10,
+      "amount": "125.5",
+      "date": "2026-08-15"
+    },
+    "recurring_transaction": {
+      "id": 1,
+      "next_due_date": "2026-09-15"
+    }
+  }
+  ```
+
+### 7. Calendar View
+Retrieve upcoming due dates for recurring transactions projected within a date range.
+
+- **URL**: `/groups/:group_id/recurring-transactions/calendar`
+- **Method**: `GET`
+- **Query Parameters**:
+  - `start_date`: YYYY-MM-DD (Defaults to beginning of current month)
+  - `end_date`: YYYY-MM-DD (Defaults to end of current month)
+- **Response** (Status: `200 OK`):
+  ```json
+  [
+    {
+      "id": 1,
+      "name": "Electric Bill",
+      "amount": "120.0",
+      "transaction_type": "expense",
+      "frequency": "monthly",
+      "due_date": "2026-08-15",
+      "auto_logged": false,
+      "category_id": 2,
+      "account_id": 1,
+      "to_account_id": null
+    }
+  ]
+  ```
+
+---
+
+## Notifications API
+
+Requires authentication headers.
+
+### 1. List Notifications
+Get all payment reminders and notifications for the user in the group.
+
+- **URL**: `/groups/:group_id/notifications`
+- **Method**: `GET`
+- **Response** (Status: `200 OK`):
+  ```json
+  [
+    {
+      "id": 1,
+      "title": "Upcoming Recurring Payment: Electric Bill",
+      "message": "Your recurring payment for Electric Bill of 120.0 is due on 2026-08-15.",
+      "due_date": "2026-08-15",
+      "read_at": null,
+      "recurring_transaction_id": 1,
+      "user_id": 1,
+      "group_id": 1,
+      "created_at": "2026-08-12T00:00:00.000Z",
+      "updated_at": "2026-08-12T00:00:00.000Z"
+    }
+  ]
+  ```
+
+### 2. Mark Notification as Read
+Mark a specific notification as read.
+
+- **URL**: `/groups/:group_id/notifications/:id/read`
+- **Method**: `PATCH`
+- **Response** (Status: `200 OK`):
+  ```json
+  {
+    "id": 1,
+    "read_at": "2026-08-13T10:00:00.000Z"
+  }
+  ```
+

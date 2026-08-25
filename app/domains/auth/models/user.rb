@@ -8,6 +8,8 @@ module Auth
     has_many :memberships, class_name: "Groups::Membership", foreign_key: "user_id", dependent: :destroy
     has_many :groups, through: :memberships, class_name: "Groups::Group"
     has_many :transactions, class_name: "Transactions::Transaction", foreign_key: "user_id", dependent: :destroy
+    has_many :recurring_transactions, class_name: "RecurringTransactions::RecurringTransaction", foreign_key: "user_id", dependent: :destroy
+    has_many :notifications, class_name: "Notifications::Notification", foreign_key: "user_id", dependent: :destroy
 
     before_validation :normalize_email
 

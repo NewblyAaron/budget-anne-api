@@ -22,5 +22,18 @@ Rails.application.routes.draw do
     resources :accounts, only: [ :index, :show, :create, :update, :destroy ], module: :accounts
     resources :categories, only: [ :index, :show, :create, :update, :destroy ], module: :categories
     resources :transactions, only: [ :index, :show, :create, :update, :destroy ], module: :transactions
+    resources :recurring_transactions, path: "recurring-transactions", only: [ :index, :show, :create, :update, :destroy ], module: :recurring_transactions do
+      collection do
+        get :calendar
+      end
+      member do
+        post :log
+      end
+    end
+    resources :notifications, only: [ :index ], module: :notifications do
+      member do
+        patch :read
+      end
+    end
   end
 end

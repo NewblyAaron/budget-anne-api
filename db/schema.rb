@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_29_143000) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_13_120001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,6 +49,49 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_29_143000) do
     t.index ["group_id"], name: "index_memberships_on_group_id"
     t.index ["user_id", "group_id"], name: "index_memberships_on_user_id_and_group_id", unique: true
     t.index ["user_id"], name: "index_memberships_on_user_id"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "due_date"
+    t.bigint "group_id", null: false
+    t.text "message", null: false
+    t.datetime "read_at"
+    t.bigint "recurring_transaction_id"
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["group_id"], name: "index_notifications_on_group_id"
+    t.index ["read_at"], name: "index_notifications_on_read_at"
+    t.index ["recurring_transaction_id"], name: "index_notifications_on_recurring_transaction_id"
+    t.index ["user_id"], name: "index_notifications_on_user_id"
+  end
+
+  create_table "recurring_transactions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.decimal "amount", precision: 10, scale: 2, null: false
+    t.boolean "auto_logged", default: false, null: false
+    t.bigint "category_id"
+    t.datetime "created_at", null: false
+    t.string "frequency", null: false
+    t.bigint "group_id", null: false
+    t.string "name", null: false
+    t.date "next_due_date", null: false
+    t.text "note"
+    t.date "start_date", null: false
+    t.bigint "to_account_id"
+    t.string "transaction_type", default: "expense", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["account_id"], name: "index_recurring_transactions_on_account_id"
+    t.index ["auto_logged"], name: "index_recurring_transactions_on_auto_logged"
+    t.index ["category_id"], name: "index_recurring_transactions_on_category_id"
+    t.index ["frequency"], name: "index_recurring_transactions_on_frequency"
+    t.index ["group_id"], name: "index_recurring_transactions_on_group_id"
+    t.index ["next_due_date"], name: "index_recurring_transactions_on_next_due_date"
+    t.index ["to_account_id"], name: "index_recurring_transactions_on_to_account_id"
+    t.index ["transaction_type"], name: "index_recurring_transactions_on_transaction_type"
+    t.index ["user_id"], name: "index_recurring_transactions_on_user_id"
   end
 
   create_table "refresh_tokens", force: :cascade do |t|
@@ -97,6 +140,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_29_143000) do
   add_foreign_key "categories", "groups", on_delete: :cascade
   add_foreign_key "memberships", "groups", on_delete: :cascade
   add_foreign_key "memberships", "users", on_delete: :cascade
+  add_foreign_key "notifications", "groups", on_delete: :cascade
+  add_foreign_key "notifications", "recurring_transactions", on_delete: :cascade
+  add_foreign_key "notifications", "users", on_delete: :cascade
+  add_foreign_key "recurring_transactions", "accounts", column: "to_account_id", on_delete: :cascade
+  add_foreign_key "recurring_transactions", "accounts", on_delete: :cascade
+  add_foreign_key "recurring_transactions", "categories", on_delete: :nullify
+  add_foreign_key "recurring_transactions", "groups", on_delete: :cascade
+  add_foreign_key "recurring_transactions", "users", on_delete: :cascade
   add_foreign_key "refresh_tokens", "users"
   add_foreign_key "transactions", "accounts", column: "to_account_id", on_delete: :cascade
   add_foreign_key "transactions", "accounts", on_delete: :cascade
